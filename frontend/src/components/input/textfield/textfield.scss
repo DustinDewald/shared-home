@@ -1,7 +1,7 @@
 @import '../../../styles/tokens';
 
 .c-textfield {
-  height: 40px;
+  height: 50px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -10,7 +10,7 @@
   outline: none;
   
   &__label-row {
-    height: 40px;
+    height: 50px;
     position: absolute;
     left: 0;
     right: 0;
@@ -29,17 +29,17 @@
     color: var(--color-grey-default);
 
     &--leading {
-      width: 12px;
-      height: 40px;
+      width: 18px;
+      height: 50px;
       border-left: var(--border-thin) var(--color-grey-default);
       border-top: var(--border-thin) var(--color-grey-default);
       border-bottom: var(--border-thin) var(--color-grey-default);
-      border-top-left-radius: var(--radius-lg);
-      border-bottom-left-radius: var(--radius-lg);
+      border-top-left-radius: var(--radius-md);
+      border-bottom-left-radius: var(--radius-md);
       z-index: 10;
     }
     &--center {
-      height: 40px;
+      height: 50px;
       width: max-content;
       left: var(--space-sm);
       border-top: var(--border-thin) var(--color-grey-default);
@@ -50,20 +50,20 @@
     &--trailing {
       right: 0;
       flex-grow: 1;
-      height: 40px;
+      height: 50px;
       border-top: var(--border-thin) var(--color-grey-default);
       border-bottom: var(--border-thin) var(--color-grey-default);
       border-right: var(--border-thin) var(--color-grey-default);
-      border-top-right-radius: var(--radius-lg);
-      border-bottom-right-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-md);
+      border-bottom-right-radius: var(--radius-md);
       z-index: 10;
     }
   }
   &__input {
     width: 100%;
-    padding: 2px var(--space-sm) 0 var(--space-sm);
-    font-size: var(--font-size-lg);
-    border-radius: var(--radius-lg);
+    padding: 2px var(--space-md) 0 var(--space-md);
+    font-size: var(--font-size-xl);
+    border-radius: var(--radius-md);
     background: var(--color-grey-light);
   }
 }
@@ -71,7 +71,7 @@
 .floating {
   label {
     font-size: var(--font-size-sm);
-    top: -22px !important;
+    top: -28px !important;
   }
   .c-textfield__label--leading {
     border-top: var(--border-thin);

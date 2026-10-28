@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './textfield.scss'
 
 type TextfieldProps = {
@@ -7,25 +8,13 @@ type TextfieldProps = {
 }
 
 function Textfield({value, setValue, label=''}: TextfieldProps) {
-
-  const handleFocusIn = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    e.target.parentElement?.getElementsByClassName('c-textfield__label-row')[0].classList.add('floating')
-    e.target.parentElement?.classList.add('focus-in')
-  }
-
-  const handleFocusOut = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    if (!e.target.value) {
-      e.target.parentElement?.getElementsByClassName('c-textfield__label-row')[0].classList.remove('floating')
-    }
-    e.target.parentElement?.classList.remove('focus-in');
-  }
+  const [isFocused, setIsFocused] = useState(false);
+  const isFloating = isFocused || value.length > 0;
 
   return (
-    <div className='c-textfield'>
+    <div className={`c-textfield ${isFocused? 'focus-in' : ''}`}>
       {label != '' && (
-        <div className='c-textfield__label-row'>
+        <div className={`c-textfield__label-row ${isFloating? 'floating': ''}`}>
           <div className='c-textfield__label--leading'></div>
           <div className='c-textfield__label--center'>
             <label className='c-textfield c-textfield__label'>{label}</label>
@@ -36,8 +25,8 @@ function Textfield({value, setValue, label=''}: TextfieldProps) {
       <input type='text' className='c-textfield c-textfield__input' 
         value={value} 
         onChange={(e) => setValue(e.target.value)} 
-        onFocus={(e) => handleFocusIn(e)}
-        onBlur={(e) => handleFocusOut(e)} />
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)} />
     </div>
   )
 }

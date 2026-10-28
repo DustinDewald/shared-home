@@ -41,12 +41,12 @@ export default function App() {
 
   return (
     <div style={{ padding: '20px', margin: 'auto', display: 'flex',flexDirection:'column',alignItems:'center', gap: 25}}>
-      <Card type='wide'>
-      <nav style={{ display: 'flex', gap: '20px', marginBottom: '20px', paddingBottom: '10px'}}>
-        <Button type='primary' text='Home' handleClick={() => setPage('home')} />
-        <Button type='secondary' text='Registrieren' handleClick={() => setPage('register')}/>
-      </nav>
-    </Card>
+      <Card type='wide' innerLayout='rowStart'>
+        <nav style={{ display: 'flex', gap: '20px', width: "100%"}}>
+          <Button type='primary' text='Home' handleClick={() => setPage('home')} />
+          <Button type='secondary' text='Registrieren' handleClick={() => setPage('register')}/>
+        </nav>
+      </Card>
       <main style={{width: '100%', display:'flex', justifyContent:'center', gap: 50}}>
         {page === 'home' && (
           <div>
