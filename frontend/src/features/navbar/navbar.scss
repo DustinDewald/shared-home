@@ -1,0 +1,105 @@
+@use '../../styles/tokens';
+
+.navbar {
+  &__wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  &__container {
+    width: fit-content !important;
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  &__navItem {
+    position: relative;
+    overflow: hidden;
+    height: 50px;
+    width: fit-content;
+    padding: 0 var(--space-md);
+    border: var(--border-thin) transparent;
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border: var(--border-thin) var(--color-grey-default);
+    }
+
+    p {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-medium);
+      color: var(--font-color-dark);
+      position: relative;
+      margin: 0;
+      z-index: 10;
+    }
+
+    &--active {
+      border: var(--border-thin) transparent !important;
+      animation: scaleBounce 0.6s linear;
+      
+      p {
+        font-weight: var(--font-weight-bold);
+        color: #fff;
+      }
+    }
+  }
+
+  &__auth {
+    display: flex;
+    gap: 20px;
+  }
+}
+
+.pseudo-bg {
+  opacity: 0;
+  top: -300%;
+  left: -50%;
+  width: 300px;
+  height: 300px;
+  background: #AB87FF;
+  background: linear-gradient(0deg, rgba(171, 135, 255, 1) 0%, rgba(239, 131, 84, 1) 100%);
+  position: absolute;
+  transition: opacity 0.2s ease;
+  animation: rotate 20s ease-in-out infinite;
+  z-index: 1;
+
+  &__visible {
+    opacity: 1;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scaleBounce {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+
+  30% {
+    transform: scale(0.95);
+  }
+
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

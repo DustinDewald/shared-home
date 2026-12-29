@@ -1,4 +1,4 @@
-@import '../../../styles/tokens';
+@use '../../../styles/tokens';
 
 .c-button {
   height: 42px;
@@ -11,7 +11,7 @@
   transition: all 0.2s ease;
 
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
   color: var(--color-text-inverted);
 
   &__primary {
@@ -35,7 +35,7 @@
       outline-offset: 2px;
     }
     &:hover {
-      background-color: var(--color-grey-light);
+      background-color: #e3dbd7;
     }
   }
   &__submit {

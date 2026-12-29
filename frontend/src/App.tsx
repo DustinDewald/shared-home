@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Card } from './components/ui/card/card';
 import Textfield from './components/input/textfield/textfield';
 import Button from './components/input/button/button';
+import Navbar from './features/navbar/navbar';
 // import { apiClient } from './services/apiClient';
 
 export default function App() {
@@ -41,17 +42,12 @@ export default function App() {
 
   return (
     <div style={{ padding: '20px', margin: 'auto', display: 'flex',flexDirection:'column',alignItems:'center', gap: 25}}>
-      <Card type='wide' innerLayout='rowStart'>
-        <nav style={{ display: 'flex', gap: '20px', width: "100%"}}>
-          <Button type='primary' text='Home' handleClick={() => setPage('home')} />
-          <Button type='secondary' text='Registrieren' handleClick={() => setPage('register')}/>
-        </nav>
-      </Card>
+      <Navbar navigateTo={setPage} />
+      
       <main style={{width: '100%', display:'flex', justifyContent:'center', gap: 50}}>
         {page === 'home' && (
           <div>
-            <h1>Shared Home</h1>
-            <p>Willkommen! Das Projekt ist sauber aufgesetzt.</p>
+            <h1>Shared Home (Working Title)</h1>
           </div>
         )}
 
