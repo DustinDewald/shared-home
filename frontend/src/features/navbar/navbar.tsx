@@ -8,13 +8,14 @@ type NavbarProps = {
 }
 
 function Navbar({navigateTo}: NavbarProps) {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState('home');
   const [isAuth, setIsAuth] = useState(false);
 
   const navItems = [
     {id: 'home', label: 'Übersicht'},
     {id: 'calendar', label: 'Kalender'},
-    {id: 'personal', label: 'Mein Bereich'}
+    {id: 'pantry', label: 'Voratskammer'},
+    {id: 'shoppingList', label: 'Einkaufsliste'}
   ]
 
   const handleNavItemClick = (pageName: string): void => {
@@ -45,7 +46,7 @@ function Navbar({navigateTo}: NavbarProps) {
       {!isAuth ? (
         <div className='navbar__auth'>
           <Button type='secondary' handleClick={() => setIsAuth(true)} text='Login'></Button>
-          <Button type='secondary' handleClick={handleRegisterClick} text='Registrieren'></Button>
+          <Button type='primary' handleClick={handleRegisterClick} text='Registrieren'></Button>
         </div>
       ) : (
         <Button type='secondary' handleClick={() => setIsAuth(false)} text='P'/>

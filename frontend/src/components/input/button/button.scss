@@ -16,6 +16,7 @@
 
   &__primary {
     background-color: var(--color-purple);
+    font-weight: var(--font-weight-bold);
 
     &:focus:focus-visible {
       outline: var(--border-thin) var(--color-purple);

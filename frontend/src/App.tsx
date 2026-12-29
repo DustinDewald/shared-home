@@ -12,11 +12,10 @@ export default function App() {
   const [statusMessage, setStatusMessage] = useState("");
 
   const handleRegister = async (e: React.SubmitEvent) => {
-    e.preventDefault(); // Verhindert das Neuladen der Seite
+    e.preventDefault();
     setStatusMessage('');
 
     try {
-      // Direkter Fetch-Aufruf an Ihr NestJS-Backend
       const response = await fetch('http://localhost:3000/users', {
         method: 'POST',
         headers: {
@@ -45,9 +44,10 @@ export default function App() {
       <Navbar navigateTo={setPage} />
       
       <main style={{width: '100%', display:'flex', justifyContent:'center', gap: 50}}>
+        
         {page === 'home' && (
-          <div>
-            <h1>Shared Home (Working Title)</h1>
+          <div style={{width: '100%', display: 'flex', alignItems: 'center', flexDirection: 'column', gap: 40}}>
+            <h1 style={{textAlign: 'center'}}>Shared Home (Working Title)</h1>
           </div>
         )}
 
