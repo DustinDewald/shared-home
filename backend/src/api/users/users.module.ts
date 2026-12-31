@@ -2,11 +2,12 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersService } from './users.service';
 import { UsersController } from './users.controller.js';
-import { User } from './user.entity'; // Pfad zu Ihrem Bauplan
+import { User } from './user.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User])], // Schaltet das Repository für User frei
+  imports: [TypeOrmModule.forFeature([User])],
   providers: [UsersService],
   controllers: [UsersController],
+  exports: [UsersService]
 })
 export class UsersModule {}

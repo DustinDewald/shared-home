@@ -1,15 +1,27 @@
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app/app.module.js";
+import { ValidationPipe } from '@nestjs/common';
+import cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
+  app.use(cookieParser());
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+    }),
+  );
+
   app.enableCors({
     origin: "http://localhost:5173",
+    credentials: true
   });
 
-  // WICHTIG: Wenn das Backend im Produktionsmodus läuft, startet es auf 3000.
-  // Wenn es über Vite läuft, übernimmt Vite das "listen()" automatisch!
+  
+  // In dev mode Vite listens automatically
   if (process.env.NODE_ENV === 'production') {
     await app.listen(3000);
   }

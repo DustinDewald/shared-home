@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../api/users/user.entity.js';
 import { UsersModule } from '../api/users/users.module.js';
-
+import { AuthModule } from '../api/auth/auth.module.js';
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
@@ -16,8 +18,10 @@ import { UsersModule } from '../api/users/users.module.js';
       database: 'shared_home',
       entities: [User],
       synchronize: true,
+      autoLoadEntities: true
     }),
     UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
