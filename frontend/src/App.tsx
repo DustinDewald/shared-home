@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Card } from './components/ui/card/card';
-import Button from './components/input/button/button';
 import Navbar from './features/navbar/navbar';
 import { RegisterForm } from './features/auth/registerForm';
 import { LoginForm } from './features/auth/loginForm';
 import { useAuth } from './context/authContext';
 
 export default function App() {
-  const { user, isLoading, logout } = useAuth();
+  const { user, isLoading } = useAuth();
   const [page, setPage] = useState('home');
 
   if (isLoading) {
@@ -24,10 +23,9 @@ export default function App() {
             <h1 style={{ textAlign: 'center' }}>Shared Home (Working Title)</h1>
 
             {user && (
-              <Card type="square" width={'50%'} innerLayout="columnStart">
+              <Card type="square" shadow={true} width={'50%'} innerLayout="columnStart">
                 <h2>Willkommen zurück, {user.username}!</h2>
                 <p>Eingeloggt als: {user.email}</p>
-                <Button type="secondary" text="Ausloggen" handleClick={logout} />
               </Card>
             )}
           </div>

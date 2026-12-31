@@ -41,7 +41,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <Textfield value={username} setValue={setUsername} label="Username" />
         <Textfield value={email} setValue={setEmail} label="Email" />
-        <Textfield value={password} setValue={setPassword} label="Passwort" />
+        <Textfield value={password} isPassword={true} setValue={setPassword} label="Passwort" />
         <Button type="submit" text={isSubmitting ? 'Lädt...' : 'Registrieren'} handleClick={() => {}} />
       </form>
     </Card>
