@@ -1,15 +1,15 @@
-import { useState } from 'react'
 import './navbar.scss'
 import { Card } from '../../components/ui/card/card'
 import Button from '../../components/input/button/button'
+import { useAuth } from '../../context/authContext'
 
 type NavbarProps = {
   navigateTo(pageName: string): void,
+  activePage: string,
 }
 
-function Navbar({navigateTo}: NavbarProps) {
-  const [activeTab, setActiveTab] = useState('home');
-  const [isAuth, setIsAuth] = useState(false);
+function Navbar({navigateTo, activePage}: NavbarProps) {
+  const { user, logout} = useAuth();
 
   const navItems = [
     {id: 'home', label: 'Übersicht'},
@@ -19,13 +19,11 @@ function Navbar({navigateTo}: NavbarProps) {
   ]
 
   const handleNavItemClick = (pageName: string): void => {
-    setActiveTab(pageName);
     navigateTo(pageName);
   }
 
-  const handleRegisterClick = (): void => {
-    setActiveTab('');
-    navigateTo('register');
+  const handleAuthClick = (authMethod: string): void => {
+    navigateTo(authMethod);
   }
 
   return (
@@ -34,22 +32,22 @@ function Navbar({navigateTo}: NavbarProps) {
         <div className="navbar navbar__container">
           {navItems.map((item) => (
             <button 
-              className={`navbar__navItem ${activeTab === item.id ? 'navbar__navItem--active' : ''}`} 
+              className={`navbar__navItem ${activePage === item.id ? 'navbar__navItem--active' : ''}`} 
               key={item.id} 
               onClick={() => handleNavItemClick(item.id)}>
                 <p>{item.label}</p>
-                <div className={`pseudo-bg ${activeTab === item.id ? 'pseudo-bg__visible' : ''}`}></div>
+                <div className={`pseudo-bg ${activePage === item.id ? 'pseudo-bg__visible' : ''}`}></div>
             </button>
           ))}
         </div>
       </Card>
-      {!isAuth ? (
+      {!user ? (
         <div className='navbar__auth'>
-          <Button type='secondary' handleClick={() => setIsAuth(true)} text='Login'></Button>
-          <Button type='primary' handleClick={handleRegisterClick} text='Registrieren'></Button>
+          <Button type='secondary' handleClick={() => handleAuthClick('login')} text='Login'></Button>
+          <Button type='primary' handleClick={() => handleAuthClick('register')} text='Registrieren'></Button>
         </div>
       ) : (
-        <Button type='secondary' handleClick={() => setIsAuth(false)} text='P'/>
+        <Button type='secondary' handleClick={logout} text={user.username}/>
       )}
     </section>
   )

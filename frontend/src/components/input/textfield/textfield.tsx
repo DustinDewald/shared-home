@@ -4,10 +4,11 @@ import './textfield.scss'
 type TextfieldProps = {
   value: string,
   setValue(value: string): void,
+  isPassword?: boolean,
   label?: string
 }
 
-function Textfield({value, setValue, label=''}: TextfieldProps) {
+function Textfield({value, setValue, isPassword, label=''}: TextfieldProps) {
   const [isFocused, setIsFocused] = useState(false);
   const isFloating = isFocused || value.length > 0;
 
@@ -22,7 +23,7 @@ function Textfield({value, setValue, label=''}: TextfieldProps) {
           <div className='c-textfield__label--trailing'></div>
         </div>
       )}
-      <input type='text' className='c-textfield c-textfield__input' 
+      <input type={isPassword ? 'password' : 'text'} className='c-textfield c-textfield__input' 
         value={value} 
         onChange={(e) => setValue(e.target.value)} 
         onFocus={() => setIsFocused(true)}

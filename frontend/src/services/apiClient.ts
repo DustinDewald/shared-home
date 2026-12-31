@@ -1,20 +1,27 @@
-// src/services/apiClient.js
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = '/api';
 
-export const apiClient = {
-  async post(endpoint: string, body: object) {
-    const response = await fetch(`${BASE_URL}${endpoint}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    if (!response.ok) throw new Error('API-Fehler');
-    return response.json();
-  },
-  
-  async get(endpoint: string) {
-    const response = await fetch(`${BASE_URL}${endpoint}`);
-    if (!response.ok) throw new Error('API-Fehler');
-    return response.json();
+export async function apiFetch<T>(
+  endpoint: string,
+  options: RequestInit = {},
+): Promise<T> {
+  const response = await fetch(`${BASE_URL}${endpoint}`, {
+    ...options,
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    const errorMessage = Array.isArray(data.message)
+      ? data.message[0]
+      : data.message || 'Ein unerwarteter Fehler ist aufgetreten';
+    
+    throw new Error(errorMessage);
   }
-};
+
+  return data as T;
+}

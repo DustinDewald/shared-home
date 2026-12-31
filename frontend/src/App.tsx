@@ -1,68 +1,40 @@
 import { useState } from 'react';
 import { Card } from './components/ui/card/card';
-import Textfield from './components/input/textfield/textfield';
 import Button from './components/input/button/button';
 import Navbar from './features/navbar/navbar';
-// import { apiClient } from './services/apiClient';
+import { RegisterForm } from './features/auth/registerForm';
+import { LoginForm } from './features/auth/loginForm';
+import { useAuth } from './context/authContext';
 
 export default function App() {
+  const { user, isLoading, logout } = useAuth();
   const [page, setPage] = useState('home');
-  const [regUserName, setRegUserName] = useState("");
-  const [regUserEmail, setRegUserEmail] = useState("");
-  const [statusMessage, setStatusMessage] = useState("");
 
-  const handleRegister = async (e: React.SubmitEvent) => {
-    e.preventDefault();
-    setStatusMessage('');
-
-    try {
-      const response = await fetch('http://localhost:3000/users', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email: regUserEmail, name: regUserName }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatusMessage(`Erfolgreich registriert! User-ID in Docker: ${data.id}`);
-        setRegUserEmail('');
-        setRegUserName('');
-      } else {
-        setStatusMessage(`Fehler vom Backend: ${data.message || 'Ungültige Daten'}`);
-      }
-    } catch (error) {
-      const message = `${error}: Verbindung zum NestJS-Backend fehlgeschlagen.`
-      setStatusMessage(message);
-    }
-  };
+  if (isLoading) {
+    return <div style={{ padding: '40px', textAlign: 'center' }}>Lade Sitzung...</div>;
+  }
 
   return (
-    <div style={{ padding: '20px', margin: 'auto', display: 'flex',flexDirection:'column',alignItems:'center', gap: 25}}>
-      <Navbar navigateTo={setPage} />
-      
-      <main style={{width: '100%', display:'flex', justifyContent:'center', gap: 50}}>
-        
+    <div style={{ padding: '20px', margin: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 25 }}>
+      <Navbar navigateTo={setPage} activePage={page} />
+
+      <main style={{ width: '100%', display: 'flex', justifyContent: 'center', gap: 50 }}>
         {page === 'home' && (
-          <div style={{width: '100%', display: 'flex', alignItems: 'center', flexDirection: 'column', gap: 40}}>
-            <h1 style={{textAlign: 'center'}}>Shared Home (Working Title)</h1>
+          <div style={{ width: '100%', display: 'flex', alignItems: 'center', flexDirection: 'column', gap: 20 }}>
+            <h1 style={{ textAlign: 'center' }}>Shared Home (Working Title)</h1>
+
+            {user && (
+              <Card type="square" width={'50%'} innerLayout="columnStart">
+                <h2>Willkommen zurück, {user.username}!</h2>
+                <p>Eingeloggt als: {user.email}</p>
+                <Button type="secondary" text="Ausloggen" handleClick={logout} />
+              </Card>
+            )}
           </div>
         )}
 
-        {page === 'register' && (
-          <Card type='square' width={'50%'} innerLayout='columnStart'>
-            <h1 style={{marginTop: 0, marginBottom: 24}}>Registrierung</h1>
-            <form onSubmit={(e) => handleRegister(e)} style={{display: 'flex', flexDirection:'column', gap: 20}}>
-              <Textfield value={regUserName} setValue={setRegUserName} label='Username' />
-              <Textfield value={regUserEmail} setValue={setRegUserEmail} label='Email'/>
-              <Button type='submit'text='Registrieren' handleClick={() => {}}/>
-            </form>
-            <br/>
-            <text>{statusMessage}</text>
-          </Card>
-        )}
+        {page === 'register' && <RegisterForm onSuccess={() => setPage('home')} />}
+        {page === 'login' && <LoginForm onSuccess={() => setPage('home')} />}
       </main>
     </div>
   );
