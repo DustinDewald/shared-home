@@ -1,17 +1,17 @@
 @use '../../../styles/tokens';
 
 .c-button {
-  height: 42px;
+  height: 50px;
   width: fit-content;
   padding: 0 var(--space-md);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   cursor: pointer;
   outline: var(--border-medium) transparent;
   transition: all 0.2s ease;
 
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   color: var(--color-text-inverted);
 
   &__primary {

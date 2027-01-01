@@ -14,8 +14,8 @@ function Navbar({navigateTo, activePage}: NavbarProps) {
   const navItems = [
     {id: 'home', label: 'Übersicht'},
     {id: 'calendar', label: 'Kalender'},
+    {id: 'chores', label: 'Aufgaben'},
     {id: 'pantry', label: 'Voratskammer'},
-    {id: 'shoppingList', label: 'Einkaufsliste'}
   ]
 
   const handleNavItemClick = (pageName: string): void => {
@@ -31,6 +31,7 @@ function Navbar({navigateTo, activePage}: NavbarProps) {
       <Card type='wide' width={'auto'} height={50} shadow={false}>
         <div className="navbar navbar__container">
           {navItems.map((item) => (
+            <div className='navbar__navItem--wrapper'>
             <button 
               className={`navbar__navItem ${activePage === item.id ? 'navbar__navItem--active' : ''}`} 
               key={item.id} 
@@ -38,6 +39,7 @@ function Navbar({navigateTo, activePage}: NavbarProps) {
                 <p>{item.label}</p>
                 <div className={`pseudo-bg ${activePage === item.id ? 'pseudo-bg__visible' : ''}`}></div>
             </button>
+            </div>
           ))}
         </div>
       </Card>

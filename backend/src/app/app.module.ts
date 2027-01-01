@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../api/users/user.entity.js';
 import { UsersModule } from '../api/users/users.module.js';
 import { AuthModule } from '../api/auth/auth.module.js';
+import { TasksModule } from '../api/tasks/tasks.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -22,6 +23,7 @@ import { AuthModule } from '../api/auth/auth.module.js';
     }),
     UsersModule,
     AuthModule,
+    TasksModule,
   ],
   controllers: [AppController],
   providers: [AppService],

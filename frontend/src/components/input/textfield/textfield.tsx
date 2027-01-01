@@ -38,7 +38,7 @@ function Textfield({value, setValue, isPassword=false, label=''}: TextfieldProps
         onBlur={() => setIsFocused(false)} />
       
       { isPassword && (
-        <button className='c-textfield__password-reveal' onClick={(e) => handleRevealPassword(e)}><VisibilityIcon customClass='c-textfield__password-reveal--icon' color='#696969' size={28} isVisible={revealPassword}/></button>
+        <button className='c-textfield__password-reveal' onClick={(e) => handleRevealPassword(e)}><VisibilityIcon customClass='c-textfield__password-reveal--icon' color='#878787' size={26} isVisible={revealPassword}/></button>
       )}
     </div>
   )
