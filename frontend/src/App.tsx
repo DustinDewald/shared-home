@@ -4,6 +4,8 @@ import Navbar from './features/navbar/navbar';
 import { RegisterForm } from './features/auth/registerForm';
 import { LoginForm } from './features/auth/loginForm';
 import { useAuth } from './context/authContext';
+import { TasksForm } from './features/tasks/tasksForm';
+import { TasksPage } from './features/tasks/tasksPage';
 
 export default function App() {
   const { user, isLoading } = useAuth();
@@ -30,7 +32,7 @@ export default function App() {
             )}
           </div>
         )}
-
+        {page === 'chores' && <TasksPage/>}
         {page === 'register' && <RegisterForm onSuccess={() => setPage('home')} />}
         {page === 'login' && <LoginForm onSuccess={() => setPage('home')} />}
       </main>
