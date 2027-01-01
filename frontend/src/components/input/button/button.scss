@@ -7,7 +7,7 @@
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
-  outline: var(--border-thin) transparent;
+  outline: var(--border-medium) transparent;
   transition: all 0.2s ease;
 
   font-weight: var(--font-weight-medium);
@@ -19,7 +19,7 @@
     font-weight: var(--font-weight-bold);
 
     &:focus:focus-visible {
-      outline: var(--border-thin) var(--color-purple);
+      outline: var(--border-medium) var(--color-purple);
       outline-offset: 2px;
     }
     &:hover {
@@ -27,13 +27,13 @@
     }
   }
   &__secondary {
-    border: var(--border-thin) var(--color-grey-default);
+    border: var(--border-medium) var(--color-grey-default);
     color: var(--color-main-dark);
     background-color: transparent;
 
     &:focus:focus-visible {
-      outline: var(--border-thin) var(--color-grey-default);
-      outline-offset: 2px;
+      outline: var(--border-medium) var(--color-grey-default);
+      outline-offset: 3px;
     }
     &:hover {
       background-color: #e3dbd7;
@@ -43,7 +43,7 @@
     background-color: var(--color-orange);
 
     &:focus:focus-visible {
-      outline: var(--border-thin) var(--color-orange);
+      outline: var(--border-medium) var(--color-orange);
       outline-offset: 2px;
     }
     &:hover {

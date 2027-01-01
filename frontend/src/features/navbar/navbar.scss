@@ -21,14 +21,19 @@
     height: 50px;
     width: fit-content;
     padding: 0 var(--space-md);
-    border: var(--border-thin) transparent;
+    border: var(--border-medium) transparent;
     border-radius: var(--radius-lg);
     background-color: transparent;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     cursor: pointer;
 
     &:hover {
-      border: var(--border-thin) var(--color-grey-default);
+      border: var(--border-medium) #a4a2a0;
+    }
+
+    &:focus-visible {
+      border: var(--border-medium) #a4a2a0;
+      outline: none;
     }
 
     p {
